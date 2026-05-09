@@ -1,0 +1,228 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Happy Birthday, My Love 💖</title>
+  <link rel="stylesheet" href="style.css"/>
+  <link href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Playfair+Display:ital,wght@0,400;0,700;1,400&family=Poppins:wght@300;400;600&display=swap" rel="stylesheet"/>
+</head>
+<body>
+
+<!-- ============================================================
+     AUDIO CONTROLS
+============================================================ -->
+<div id="audio-ctrl" class="audio-ctrl hidden">
+  <button id="play-btn" onclick="toggleMusic()">🎵</button>
+</div>
+
+<!-- ============================================================
+     SECTION 0 — LOADING / INTRO SCREEN
+============================================================ -->
+<section id="sec-loading" class="section active">
+  <div class="loading-bg"></div>
+  <div class="loading-content">
+    <div id="loading-text" class="loading-text">
+      <span class="lt" style="--c:#ff6b9d">H</span><span class="lt" style="--c:#ffd93d">A</span><span class="lt" style="--c:#6bcb77">P</span><span class="lt" style="--c:#4d96ff">P</span><span class="lt" style="--c:#ff6b9d">Y</span>
+      <span class="lt gap"> </span>
+      <span class="lt" style="--c:#ffd93d">B</span><span class="lt" style="--c:#6bcb77">I</span><span class="lt" style="--c:#4d96ff">R</span><span class="lt" style="--c:#ff6b9d">T</span><span class="lt" style="--c:#ffd93d">H</span><span class="lt" style="--c:#6bcb77">D</span><span class="lt" style="--c:#4d96ff">A</span><span class="lt" style="--c:#ff6b9d">Y</span>
+    </div>
+    <p id="loading-sub" class="loading-sub">Loading your surprise…</p>
+    <div class="loading-bar-wrap"><div id="loading-bar" class="loading-bar"></div></div>
+  </div>
+</section>
+
+<!-- ============================================================
+     SECTION 1 — BIRTHDAY WISHES SEQUENCE
+============================================================ -->
+<section id="sec-wishes" class="section">
+  <div class="wishes-bg"></div>
+  <div id="balloons-layer" class="balloons-layer"></div>
+  <div class="wishes-content">
+    <div id="wish-display" class="wish-display"></div>
+  </div>
+</section>
+
+<!-- ============================================================
+     SECTION 2 — BIRTHDAY CAKE
+============================================================ -->
+<section id="sec-cake" class="section">
+  <div class="cake-bg"></div>
+  <div id="balloons-cake" class="balloons-layer"></div>
+  <div class="cake-area">
+    <h2 class="cake-title">Make a Wish! 🎂</h2>
+    <p class="cake-hint">Click the candles to blow them out!</p>
+    <div class="cake-wrapper">
+      <!-- Cake SVG Structure -->
+      <div id="cake" class="cake">
+        <!-- Candles row -->
+        <div class="candles-row" id="candles-row">
+          <div class="candle-wrap" data-id="0"><div class="candle"><div class="flame" id="flame-0"></div></div></div>
+          <div class="candle-wrap" data-id="1"><div class="candle"><div class="flame" id="flame-1"></div></div></div>
+          <div class="candle-wrap" data-id="2"><div class="candle"><div class="flame" id="flame-2"></div></div></div>
+          <div class="candle-wrap" data-id="3"><div class="candle"><div class="flame" id="flame-3"></div></div></div>
+          <div class="candle-wrap" data-id="4"><div class="candle"><div class="flame" id="flame-4"></div></div></div>
+        </div>
+        <!-- Cake layers -->
+        <div class="cake-top-layer">
+          <span class="cake-deco">🌸 Happy Birthday 🌸</span>
+        </div>
+        <div class="cake-mid-layer"></div>
+        <div class="cake-bot-layer"></div>
+        <div class="cake-plate"></div>
+      </div>
+    </div>
+    <button id="blow-btn" class="blow-btn" onclick="blowAllCandles()">💨 Blow All Candles!</button>
+  </div>
+  <!-- Confetti canvas -->
+  <canvas id="confetti-canvas" class="confetti-canvas"></canvas>
+</section>
+
+<!-- ============================================================
+     SECTION 3 — CELEBRATION SCREEN
+============================================================ -->
+<section id="sec-celebrate" class="section">
+  <canvas id="confetti2" class="confetti-canvas"></canvas>
+  <div class="celebrate-content">
+    <div class="celebrate-emoji">🎉🎊🎂🎈🎁</div>
+    <h1 class="celebrate-title">HAPPY BIRTHDAY!</h1>
+    <!-- ✏️ EDIT: Replace with the person's name -->
+    <p class="celebrate-sub">Wishing you all the love and happiness in the world,<br><strong>Amminiiii</strong>!</p>
+    <button class="next-btn" onclick="goToRomantic()">Continue to Your Real Surprise 💌</button>
+  </div>
+</section>
+
+<!-- ============================================================
+     SECTION 4 — ROMANTIC TRANSITION
+============================================================ -->
+<section id="sec-romantic-intro" class="section romantic">
+  <div class="hearts-float" id="hearts-layer"></div>
+  <div class="sparkles-layer" id="sparkles-layer"></div>
+  <div class="romantic-intro-content">
+    <p class="but-wait">But wait…</p>
+    <h2 class="real-surprise">your real surprise starts now 💌</h2>
+  </div>
+</section>
+
+<!-- ============================================================
+     SECTION 5 — GIFT BOX
+============================================================ -->
+<section id="sec-gift" class="section romantic">
+  <div class="hearts-float" id="hearts-gift"></div>
+  <div class="gift-content">
+    <p class="gift-hint">Something special is waiting for you…</p>
+    <div id="gift-box" class="gift-box" onclick="openGift()">
+      <div class="gift-lid" id="gift-lid">
+        <div class="gift-ribbon-h"></div>
+        <div class="gift-bow">🎀</div>
+      </div>
+      <div class="gift-body">
+        <div class="gift-ribbon-v"></div>
+      </div>
+    </div>
+    <p class="gift-cta">✨ Click to open ✨</p>
+    <div id="gift-sparkles" class="gift-sparkles hidden"></div>
+  </div>
+</section>
+
+<!-- ============================================================
+     SECTION 6 — MEMORY GALLERY
+============================================================ -->
+<section id="sec-gallery" class="section romantic">
+  <div class="hearts-float" id="hearts-gallery"></div>
+  <div class="gallery-content">
+    <h2 class="gallery-title">Our Beautiful Memories 📸</h2>
+    <p class="gallery-sub">Every photo tells a story of us</p>
+    <div id="polaroid-grid" class="polaroid-grid">
+      <!-- Polaroids generated by JS -->
+    </div>
+  </div>
+  <button class="next-btn" onclick="goToReasons()">More Love Awaits 💖</button>
+  <!-- Lightbox -->
+  <div id="lightbox" class="lightbox hidden">
+    <div class="lightbox-overlay" onclick="closeLightbox()"></div>
+    <div class="lightbox-inner">
+      <img id="lb-img" src="" alt="Memory"/>
+      <p id="lb-caption" class="lb-caption"></p>
+      <button class="lb-close" onclick="closeLightbox()">✕</button>
+    </div>
+  </div>
+</section>
+
+<!-- ============================================================
+     SECTION 7 — REASONS I LOVE YOU
+============================================================ -->
+<section id="sec-reasons" class="section romantic">
+  <div class="hearts-float" id="hearts-reasons"></div>
+  <div class="reasons-content">
+    <h2 class="reasons-title">Why I Love You</h2>
+    <div id="reason-card" class="reason-card">
+      <div class="reason-number" id="reason-num">01</div>
+      <p id="reason-text" class="reason-text"></p>
+    </div>
+    <button class="next-btn reason-next-btn" onclick="nextReason()">Next Reason 💖</button>
+  </div>
+</section>
+
+<!-- ============================================================
+     SECTION 8 — LOVE LETTER ENVELOPE
+============================================================ -->
+<section id="sec-letter" class="section romantic">
+  <div class="hearts-float" id="hearts-letter"></div>
+  <div class="letter-content">
+    <p class="letter-intro">I wrote you something from the heart…</p>
+    <div id="envelope-wrap" class="envelope-wrap" onclick="openEnvelope()">
+      <div class="envelope" id="envelope">
+        <div class="env-flap" id="env-flap"></div>
+        <div class="env-body">
+          <div class="env-heart">💌</div>
+          <p class="env-label">Open My Letter</p>
+        </div>
+      </div>
+    </div>
+    <div id="letter-paper" class="letter-paper hidden">
+      <div class="letter-lines">
+        <p class="letter-date"><!-- ✏️ EDIT: Date -->May 10 2026</p>
+        <p class="letter-greeting">My Dearest Amminiiii,</p>
+        <br/>
+        <!-- ✏️ EDIT: Replace with your heartfelt letter -->
+        <p>Today the world celebrates you, and I want you to know that of all the extraordinary things in my life, you are the most precious. I still remember the moment I first saw you — the way the light seemed to find you and refuse to let go. I knew then that you were different. That you were everything.</p>
+        <br/>
+        <p>Every morning I wake up grateful that somehow, in this vast and chaotic universe, our paths crossed. You have made ordinary Tuesday evenings feel like adventures. You have turned quiet moments into the ones I treasure most.</p>
+        <br/>
+        <p>I love the way you laugh — completely and without reservation. I love how deeply you care about everything and everyone around you. I love your strength, your softness, your spirit. I love who I become when I am with you.</p>
+        <br/>
+        <p>Today is your day, my love. I hope it overflows with joy, laughter, and the knowledge of how deeply, completely, and endlessly you are loved — by me, above all.</p>
+        <br/>
+        <p>Happy Birthday. Here's to every year ahead — all of them, with you.</p>
+        <br/>
+        <p class="letter-sign">Forever yours,<br/>
+        <!-- ✏️ EDIT: Your name -->
+        <em>Appuu</em> ❤️</p>
+      </div>
+    </div>
+    <button id="letter-next-btn" class="next-btn hidden" onclick="goToEnding()">To the Final Surprise ✨</button>
+  </div>
+</section>
+
+<!-- ============================================================
+     SECTION 9 — FINAL ROMANTIC ENDING
+============================================================ -->
+<section id="sec-ending" class="section romantic starry">
+  <canvas id="stars-canvas" class="stars-canvas"></canvas>
+  <div id="hearts-ending" class="hearts-float"></div>
+  <div class="ending-content">
+    <p class="ending-quote">"No matter where life takes us,<br>you will always be my favorite part of it."</p>
+    <h2 class="ending-hbd">Happy Birthday, My Love ❤️</h2>
+    <div class="ending-love"> Love You.</div>
+    <button class="replay-btn" onclick="replayAll()">Relive the Surprise ✨</button>
+  </div>
+</section>
+
+<audio id="bg-music" loop>
+  <source src="music/our-song.mp4" type="audio/mp4"/>
+</audio>
+
+<script src="script.js"></script>
+</body>
+</html>
